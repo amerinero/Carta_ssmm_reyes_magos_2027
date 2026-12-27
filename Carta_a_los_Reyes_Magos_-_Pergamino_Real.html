@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta a Sus Majestades los Reyes Magos de Oriente</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond y DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: '#FAF3E0',
+                        'parchment-dark': '#F2E7CA',
+                        sand: '#E6D5B8',
+                        sepia: '#3B2F2F',
+                        'sepia-light': '#6B5858',
+                        wax: '#9B1C1C',
+                        'wax-hover': '#7F1616',
+                        pine: '#164E37',
+                        'pine-hover': '#0F3827',
+                        gold: '#C5A059',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"DM Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Textura sutil de papel pergamino */
+        body {
+            background-color: #FAF3E0;
+            background-image: 
+                radial-gradient(rgba(166, 138, 100, 0.08) 1px, transparent 0),
+                radial-gradient(rgba(166, 138, 100, 0.05) 1px, transparent 0);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+            color: #3B2F2F;
+        }
+
+        /* Sello de lacre rojo realista */
+        .wax-seal {
+            background: radial-gradient(circle at 35% 35%, #C82828 0%, #9B1C1C 60%, #6D1111 100%);
+            box-shadow: 
+                0 4px 10px rgba(109, 17, 17, 0.35),
+                inset 0 2px 4px rgba(255, 255, 255, 0.25),
+                inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+            border: 2px solid rgba(155, 28, 28, 0.8);
+        }
+
+        /* Efecto polaroid / marco de sello para imágenes */
+        .polaroid-frame {
+            background: #FFFFFF;
+            padding: 8px 8px 10px 8px;
+            border: 1px solid #E6D5B8;
+            box-shadow: 0 2px 8px rgba(59, 47, 47, 0.06);
+        }
+
+        /* Animación sutil para estrellas y destellos dorados */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.45; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.08); }
+        }
+        .star-twinkle {
+            animation: twinkle 3.2s ease-in-out infinite;
+            transform-origin: center;
+        }
+        .star-twinkle-delay {
+            animation: twinkle 4s ease-in-out infinite 1.1s;
+            transform-origin: center;
+        }
+
+        /* Transición suave para tarjetas */
+        .gift-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .gift-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(59, 47, 47, 0.14);
+        }
+
+        /* Scrollbar sutil */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF3E0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D8C3A0;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C4A97E;
+        }
+    </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col antialiased selection:bg-wax selection:text-white overflow-x-hidden">
+
+    <!-- Contenedor principal -->
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 flex-grow overflow-x-hidden">
+        
+        <!-- Encabezado estilo Pergamino Real (con decoraciones vintage de los Reyes Magos) -->
+        <header class="relative bg-[#FFFDF7] border-2 border-sand rounded-2xl p-5 sm:p-8 lg:p-10 shadow-md mb-8 overflow-hidden">
+            <!-- Borde interior fino tipo manuscrito -->
+            <div class="absolute inset-2.5 border border-sand/60 rounded-xl pointer-events-none"></div>
+
+            <!-- Filigranas decorativas de esquinas (SVG) -->
+            <div class="absolute top-3 left-3 text-gold opacity-80 pointer-events-none">
+                <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <path d="M2 18V2h16M2 2l9 9M6 12C6 8.5 8.5 6 12 6"/>
+                    <circle cx="11" cy="11" r="1.5" fill="currentColor"/>
+                </svg>
+            </div>
+            <div class="absolute top-3 right-3 text-gold opacity-80 pointer-events-none rotate-90">
+                <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <path d="M2 18V2h16M2 2l9 9M6 12C6 8.5 8.5 6 12 6"/>
+                    <circle cx="11" cy="11" r="1.5" fill="currentColor"/>
+                </svg>
+            </div>
+            <div class="absolute bottom-3 left-3 text-gold opacity-80 pointer-events-none -rotate-90">
+                <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <path d="M2 18V2h16M2 2l9 9M6 12C6 8.5 8.5 6 12 6"/>
+                    <circle cx="11" cy="11" r="1.5" fill="currentColor"/>
+                </svg>
+            </div>
+            <div class="absolute bottom-3 right-3 text-gold opacity-80 pointer-events-none rotate-180">
+                <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <path d="M2 18V2h16M2 2l9 9M6 12C6 8.5 8.5 6 12 6"/>
+                    <circle cx="11" cy="11" r="1.5" fill="currentColor"/>
+                </svg>
+            </div>
+
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 relative z-10">
+                <!-- Sello de lacre y Título -->
+                <div class="flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-4 sm:gap-5 max-w-full lg:max-w-xl">
+                    <!-- Sello de Lacre Rojo -->
+                    <div class="wax-seal w-18 h-18 sm:w-20 sm:h-20 rounded-full flex-shrink-0 flex flex-col items-center justify-center text-[#FAF3E0] select-none transform -rotate-3">
+                        <span class="font-serif text-xs tracking-widest text-gold leading-none mb-0.5">✦</span>
+                        <span class="font-serif text-2xl font-bold tracking-wider leading-none">R.M.</span>
+                        <span class="font-serif text-[9px] tracking-widest opacity-85 mt-0.5">ORIENTE</span>
+                    </div>
+
+                    <div class="min-w-0 max-w-full">
+                        <p class="text-[11px] uppercase tracking-[0.2em] text-wax font-semibold mb-1.5 flex items-center justify-center md:justify-start gap-2">
+                            <span class="text-gold">✦</span> Lista Oficial de Deseos • 2026 - 2027 <span class="text-gold">✦</span>
+                        </p>
+                        <h1 class="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold italic text-sepia leading-tight break-words">
+                            Carta a Sus Majestades<br class="hidden sm:inline" /> los Reyes Magos de Oriente
+                        </h1>
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 mt-3 text-sepia-light text-sm sm:text-base">
+                            <span>Melchor, Gaspar y Baltasar</span>
+                            <span class="text-gold hidden sm:inline">•</span>
+                            <span class="inline-flex items-center gap-1.5 text-pine font-medium text-xs sm:text-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                Carta Pública
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ilustración SVG Vintage: Tres Reyes Magos en camello bajo la Estrella de Belén -->
+                <div class="flex-shrink-0 flex justify-center lg:justify-end w-full lg:w-auto max-w-full">
+                    <div class="relative bg-parchment/55 border border-sand rounded-xl px-4 sm:px-5 pt-3 pb-2 shadow-inner w-full max-w-[340px]">
+                        <svg class="w-full max-w-full h-auto" viewBox="0 0 360 132" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Silueta de los Tres Reyes Magos en camello bajo la estrella de Belén">
+                            <!-- Destellos y estrellas doradas -->
+                            <g fill="#C5A059">
+                                <path class="star-twinkle" d="M44 26l1.5 4.5L50 32l-4.5 1.5L44 38l-1.5-4.5L38 32l4.5-1.5L44 26z"/>
+                                <path class="star-twinkle-delay" d="M112 18l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z"/>
+                                <path class="star-twinkle" d="M188 22l1.2 3.8 3.8 1.2-3.8 1.2-1.2 3.8-1.2-3.8-3.8-1.2 3.8-1.2 1.2-3.8z"/>
+                                <path class="star-twinkle-delay" d="M322 44l1.2 3.5 3.5 1.2-3.5 1.2-1.2 3.5-1.2-3.5-3.5-1.2 3.5-1.2 1.2-3.5z"/>
+                                <circle cx="76" cy="40" r="1.4" opacity="0.7"/>
+                                <circle cx="152" cy="36" r="1.2" opacity="0.6"/>
+                                <circle cx="230" cy="42" r="1.3" opacity="0.65"/>
+                                <circle cx="268" cy="24" r="1" opacity="0.5"/>
+                            </g>
+
+                            <!-- Pequeño acento rojo lacre (destello sutil) -->
+                            <circle cx="88" cy="22" r="1.6" fill="#9B1C1C" opacity="0.55"/>
+                            <circle cx="212" cy="30" r="1.4" fill="#9B1C1C" opacity="0.5"/>
+
+                            <!-- Estrella de Belén con cola dorada -->
+                            <g transform="translate(274, 24)">
+                                <!-- Cola de la estrella -->
+                                <path d="M-2 2 C -38 8, -74 20, -108 38" stroke="url(#starTrail)" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M-4 4 C -32 14, -62 28, -92 48" stroke="url(#starTrail)" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+                                <!-- Rayos principales -->
+                                <path class="star-twinkle" d="M0 -18 L2.6 -3.6 L16 0 L2.6 3.6 L0 22 L-2.6 3.6 L-16 0 L-2.6 -3.6 Z" fill="#C5A059"/>
+                                <path d="M0 -10 L1.8 -1.8 L10 0 L1.8 1.8 L0 10 L-1.8 1.8 L-10 0 L-1.8 -1.8 Z" fill="#FAF3E0"/>
+                            </g>
+
+                            <!-- Dunas suaves del desierto -->
+                            <path d="M6 116 Q 72 96 146 108 T 354 114 L 354 128 L 6 128 Z" fill="#E6D5B8" opacity="0.55"/>
+                            <path d="M6 120 Q 112 106 208 116 T 354 112" stroke="#C5A059" stroke-width="1" opacity="0.65"/>
+
+                            <!-- Rey Mago 1 (Baltasar - atrás izquierda) -->
+                            <g fill="#3B2F2F" transform="translate(36, 58)">
+                                <!-- Jinete y corona -->
+                                <path d="M36 22 C36 16, 42 15, 44 20 L46 28 L34 28 Z"/>
+                                <path d="M36 16 L37.5 11 L40 15 L42.5 11 L44 16 Z" fill="#C5A059"/>
+                                <!-- Cuerpo del camello -->
+                                <path d="M12 44 C14 34, 24 28, 32 32 C38 24, 46 24, 52 32 C58 34, 62 28, 66 20 L71 19 C73 20, 74 23, 72 25 L68 27 C64 36, 62 42, 58 46 L60 58 L55 58 L53 47 L46 47 L44 58 L39 58 L41 47 L28 47 L25 58 L20 58 L23 46 L17 58 L12 58 L16 45 Z"/>
+                            </g>
+
+                            <!-- Rey Mago 2 (Gaspar - centro) -->
+                            <g fill="#3B2F2F" transform="translate(122, 54)">
+                                <!-- Jinete y corona -->
+                                <path d="M38 20 C38 14, 44 13, 46 18 L49 27 L35 27 Z"/>
+                                <path d="M38 14 L39.5 9 L42 13 L44.5 9 L46 14 Z" fill="#C5A059"/>
+                                <!-- Cuerpo del camello -->
+                                <path d="M12 46 C14 36, 26 28, 34 33 C40 24, 48 24, 54 33 C60 35, 65 28, 70 19 L76 18 C78 19, 79 22, 77 24 L72 26 C68 36, 65 43, 60 47 L63 60 L57 60 L55 48 L47 48 L45 60 L40 60 L42 48 L28 48 L25 60 L20 60 L23 47 L16 60 L11 60 L15 46 Z"/>
+                            </g>
+
+                            <!-- Rey Mago 3 (Melchor - líder derecha) -->
+                            <g fill="#3B2F2F" transform="translate(212, 56)">
+                                <!-- Jinete y corona -->
+                                <path d="M37 21 C37 15, 43 14, 45 19 L48 28 L34 28 Z"/>
+                                <path d="M37 15 L38.5 10 L41 14 L43.5 10 L45 15 Z" fill="#C5A059"/>
+                                <!-- Cuerpo del camello -->
+                                <path d="M10 46 C12 35, 24 28, 32 32 C38 23, 46 23, 52 32 C58 34, 63 27, 68 18 L74 17 C76 18, 77 21, 75 23 L70 25 C66 35, 63 42, 58 46 L61 59 L55 59 L53 47 L45 47 L43 59 L38 59 L40 47 L26 47 L23 59 L18 59 L21 46 L14 59 L9 59 L13 45 Z"/>
+                            </g>
+
+                            <defs>
+                                <linearGradient id="starTrail" x1="274" y1="24" x2="164" y2="62" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#C5A059" stop-opacity="0.9"/>
+                                    <stop offset="1" stop-color="#C5A059" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <p class="font-serif italic text-xs text-sepia-light text-center mt-0.5 tracking-wide">
+                            «Guiados por la estrella hacia Belén»
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Barra de filtros por destinatario -->
+        <section class="mb-8 flex flex-col sm:flex-row sm:items-center gap-3">
+            <span class="font-serif italic text-lg text-sepia-light font-semibold flex-shrink-0">Mostrar deseos de:</span>
+            <div id="recipient-filters" class="flex flex-wrap items-center gap-2">
+                <!-- Los botones de filtro se generan dinámicamente con JS -->
+            </div>
+        </section>
+
+        <!-- Cuadrícula de Regalos (Solo lectura) -->
+        <main id="gifts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-full">
+            <!-- Las tarjetas de regalo se renderizan dinámicamente aquí -->
+        </main>
+
+        <!-- Estado vacío (si no hay regalos en el filtro actual) -->
+        <div id="empty-state" class="hidden py-16 text-center bg-[#FFFDF7] border-2 border-dashed border-sand rounded-2xl">
+            <span class="text-4xl mb-3 block">📜</span>
+            <h3 class="font-serif text-2xl font-bold text-sepia mb-1">No hay deseos para este filtro</h3>
+            <p class="text-sepia-light text-sm">Selecciona otro destinatario para ver sus regalos.</p>
+        </div>
+
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="border-t border-sand py-6 text-center text-sepia-light text-xs sm:text-sm mt-8 bg-[#FFFDF7]/60">
+        <p class="font-serif italic text-base text-sepia">Hecho con ilusión para la noche más mágica del año <span class="text-gold">✦</span></p>
+        <p class="mt-1 opacity-75">Pergamino público de solo lectura • Pide añadir nuevas ideas directamente desde el chat.</p>
+    </footer>
+
+    <!-- Datos y lógica del Dashboard -->
+    <script>
+        /**
+         * =========================================================================
+         *  LISTA DE REGALOS (Edita o añade nuevas entradas aquí)
+         *  Campos:
+         *   - name: Título del regalo
+         *   - recipient: Destinatario (Lucía, Carlos, Mamá, Papá...)
+         *   - link: URL del producto en internet (si se deja vacío, busca en Google)
+         *   - image: URL de la imagen (si se deja vacío, usa la imagen por defecto)
+         *   - note: Nota o deseo adicional (opcional)
+         * =========================================================================
+         */
+        const GIFTS_DATA = [
+            {
+                name: 'RockDove Zapatilla de dos tonos y espuma viscoelástica para Hombre',
+                recipient: 'Alberto',
+                link: 'https://amzn.eu/d/00kCGgpd',
+                image: 'https://m.media-amazon.com/images/I/91hCq9tplHL._AC_SL1500_.jpg',
+                note: 'Sin cordones, interior/exterior, uso doméstico, antideslizante, lavable a máquina, ligeras, agradables al tacto. Talla: 40/41.'
+            },
+            {
+                name: 'Pantalón jogger Uniqlo',
+                recipient: 'Alberto',
+                link: 'https://www.uniqlo.com/es/es/products/E486120-000/00',
+                image: 'https://i.imgur.com/89fVcJB.jpeg',
+                note: 'Pantalón jogger Uniqlo. Talla: XL. Color: azul marino.'
+            }
+        ];
+
+        const DEFAULT_GIFT_IMAGE = 'https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=800&q=80';
+        let activeFilter = 'Todos';
+
+        // Escape XSS básico
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text || '';
+            return div.innerHTML;
+        }
+
+        // Renderizar pestañas de filtro por destinatario
+        function renderFilters() {
+            const container = document.getElementById('recipient-filters');
+            const uniqueRecipients = [...new Set(GIFTS_DATA.map(g => (g.recipient || '').trim()).filter(Boolean))];
+            
+            if (activeFilter !== 'Todos' && !uniqueRecipients.includes(activeFilter)) {
+                activeFilter = 'Todos';
+            }
+
+            const allOptions = ['Todos', ...uniqueRecipients];
+            container.innerHTML = '';
+
+            allOptions.forEach((recipient, index) => {
+                const isActive = activeFilter === recipient;
+                const count = recipient === 'Todos' 
+                    ? GIFTS_DATA.length 
+                    : GIFTS_DATA.filter(g => g.recipient === recipient).length;
+
+                const btn = document.createElement('button');
+                btn.className = `px-4 py-1.5 rounded-lg text-sm font-medium border transition inline-flex items-center gap-1.5 cursor-pointer ${
+                    isActive 
+                        ? 'bg-parchment-dark border-gold text-sepia shadow-inner font-semibold' 
+                        : 'bg-[#FFFDF7] border-sand text-sepia-light hover:border-gold hover:text-sepia'
+                }`;
+                
+                if (recipient === 'Todos') {
+                    btn.innerHTML = `<span>Todos</span> <span class="text-xs opacity-70">(${count})</span>`;
+                } else {
+                    const dotColor = index % 2 === 1 ? 'text-wax' : 'text-pine';
+                    btn.innerHTML = `<svg class="w-3.5 h-3.5 ${dotColor}" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg> ${escapeHtml(recipient)} <span class="text-xs opacity-60">(${count})</span>`;
+                }
+
+                btn.onclick = () => {
+                    activeFilter = recipient;
+                    renderFilters();
+                    renderGifts();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        // Renderizar tarjetas de regalo (solo lectura)
+        function renderGifts() {
+            const grid = document.getElementById('gifts-grid');
+            const emptyState = document.getElementById('empty-state');
+
+            const filtered = activeFilter === 'Todos' 
+                ? GIFTS_DATA 
+                : GIFTS_DATA.filter(g => g.recipient === activeFilter);
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.classList.remove('hidden');
+            grid.innerHTML = '';
+
+            filtered.forEach((gift, idx) => {
+                const isWaxBadge = idx % 2 === 0;
+                const badgeBg = isWaxBadge ? 'bg-wax' : 'bg-pine';
+                const productLink = gift.link && gift.link.trim() !== '' 
+                    ? gift.link 
+                    : `https://www.google.com/search?tbm=shop&q=${encodeURIComponent(gift.name)}`;
+                const imgUrl = gift.image && gift.image.trim() !== '' 
+                    ? gift.image 
+                    : DEFAULT_GIFT_IMAGE;
+
+                const card = document.createElement('article');
+                card.className = 'gift-card bg-[#FFFDF7] border border-sand rounded-xl p-4 flex flex-col relative shadow-sm';
+                card.innerHTML = `
+                    <!-- Etiqueta superior con el destinatario -->
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <div class="inline-flex items-center gap-2 pr-3 py-1 pl-1 rounded-full bg-parchment border border-sand/80">
+                            <span class="${badgeBg} text-[#FAF3E0] w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold shadow-xs">
+                                ${escapeHtml((gift.recipient || 'R').charAt(0).toUpperCase())}
+                            </span>
+                            <span class="text-xs font-semibold text-sepia">Para: ${escapeHtml(gift.recipient)}</span>
+                        </div>
+                        <span class="text-gold text-xs select-none" aria-hidden="true">✦</span>
+                    </div>
+
+                    <!-- Imagen estilo polaroid / sello postal -->
+                    <div class="polaroid-frame rounded-md mb-4 overflow-hidden aspect-square bg-white p-2 flex items-center justify-center">
+                        <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(gift.name)}" 
+                            onerror="this.src='${DEFAULT_GIFT_IMAGE}'"
+                            class="w-full h-full object-contain rounded-xs">
+                    </div>
+
+                    <!-- Información del regalo -->
+                    <div class="flex-grow flex flex-col">
+                        <h3 class="font-serif text-xl font-bold text-sepia leading-snug mb-1">${escapeHtml(gift.name)}</h3>
+                        ${gift.note ? `<p class="text-xs italic text-sepia-light mb-4">${escapeHtml(gift.note)}</p>` : `<p class="text-xs italic text-sepia-light/60 mb-4">Enlace adjunto</p>`}
+                        
+                        <div class="mt-auto pt-2 flex items-center gap-2">
+                            <a href="${escapeHtml(productLink)}" target="_blank" rel="noopener noreferrer" 
+                                class="flex-grow inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-parchment hover:bg-parchment-dark border border-sand text-sepia text-xs font-medium transition">
+                                <svg class="w-3.5 h-3.5 text-wax flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                                Ver Producto en Internet
+                            </a>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+
+            // Recuadro elegante para futuras ideas de regalo
+            const placeholderCard = document.createElement('div');
+            placeholderCard.className = 'relative bg-[#FFFDF7]/60 border-2 border-dashed border-sand rounded-xl p-6 flex flex-col items-center justify-center text-center min-h-[320px] w-full';
+            placeholderCard.innerHTML = `
+                <div class="absolute inset-2 border border-sand/50 rounded-lg pointer-events-none"></div>
+                <div class="absolute top-3 left-3 text-gold/80 pointer-events-none">
+                    <svg width="22" height="22" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M2 18V2h16M2 2l8 8"/>
+                    </svg>
+                </div>
+                <div class="absolute top-3 right-3 text-gold/80 pointer-events-none rotate-90">
+                    <svg width="22" height="22" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M2 18V2h16M2 2l8 8"/>
+                    </svg>
+                </div>
+                <div class="absolute bottom-3 left-3 text-gold/80 pointer-events-none -rotate-90">
+                    <svg width="22" height="22" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M2 18V2h16M2 2l8 8"/>
+                    </svg>
+                </div>
+                <div class="absolute bottom-3 right-3 text-gold/80 pointer-events-none rotate-180">
+                    <svg width="22" height="22" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M2 18V2h16M2 2l8 8"/>
+                    </svg>
+                </div>
+                <span class="text-gold text-xl mb-2 select-none" aria-hidden="true">✦</span>
+                <p class="font-serif italic text-xl text-sepia-light leading-snug max-w-[220px]">
+                    Esperando más ideas de regalo para añadir...
+                </p>
+                <span class="text-gold text-xl mt-2 select-none" aria-hidden="true">✦</span>
+            `;
+            grid.appendChild(placeholderCard);
+        }
+
+        // Inicializar vista
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFilters();
+            renderGifts();
+        });
+    </script>
+</body>
+</html>
