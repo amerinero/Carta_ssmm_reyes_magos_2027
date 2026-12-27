@@ -328,6 +328,20 @@
                 link: 'https://amzn.eu/d/0ayOLmht',
                 image: 'https://i.imgur.com/AwvAmFs.jpeg',
                 note: 'El anterior me gustó mucho, pero ya tiene mohos de tanta ducha.'
+            },
+            {
+                name: "Libro «L'énigme de la chambre 622» de Joël Dicker",
+                recipient: 'Arancha',
+                link: 'https://www.amazon.es/L%C3%A9nigme-chambre-622-Jo%C3%ABl-Dicker/dp/2889730158',
+                image: 'https://i.imgur.com/372gDY6.jpeg',
+                note: 'En francés.'
+            },
+            {
+                name: 'Algunas plantas de exterior, pequeñas o medianas',
+                recipient: 'Arancha',
+                link: '',
+                image: 'https://i.imgur.com/8plThVz.jpeg',
+                note: 'Plantas de exterior de tamaño pequeño o mediano.'
             }
         ];
 
@@ -404,9 +418,7 @@
             filtered.forEach((gift, idx) => {
                 const isWaxBadge = idx % 2 === 0;
                 const badgeBg = isWaxBadge ? 'bg-wax' : 'bg-pine';
-                const productLink = gift.link && gift.link.trim() !== '' 
-                    ? gift.link 
-                    : `https://www.google.com/search?tbm=shop&q=${encodeURIComponent(gift.name)}`;
+                const hasLink = gift.link && gift.link.trim() !== '';
                 const imgUrl = gift.image && gift.image.trim() !== '' 
                     ? gift.image 
                     : DEFAULT_GIFT_IMAGE;
@@ -435,15 +447,16 @@
                     <!-- Información del regalo -->
                     <div class="flex-grow flex flex-col">
                         <h3 class="font-serif text-xl font-bold text-sepia leading-snug mb-1">${escapeHtml(gift.name)}</h3>
-                        ${gift.note ? `<p class="text-xs italic text-sepia-light mb-4">${escapeHtml(gift.note)}</p>` : `<p class="text-xs italic text-sepia-light/60 mb-4">Enlace adjunto</p>`}
+                        ${gift.note ? `<p class="text-xs italic text-sepia-light mb-4">${escapeHtml(gift.note)}</p>` : (hasLink ? `<p class="text-xs italic text-sepia-light/60 mb-4">Enlace adjunto</p>` : '')}
                         
+                        ${hasLink ? `
                         <div class="mt-auto pt-2 flex items-center gap-2">
-                            <a href="${escapeHtml(productLink)}" target="_blank" rel="noopener noreferrer" 
+                            <a href="${escapeHtml(gift.link)}" target="_blank" rel="noopener noreferrer" 
                                 class="flex-grow inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-parchment hover:bg-parchment-dark border border-sand text-sepia text-xs font-medium transition">
                                 <svg class="w-3.5 h-3.5 text-wax flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
                                 Ver Producto en Internet
                             </a>
-                        </div>
+                        </div>` : ''}
                     </div>
                 `;
 
